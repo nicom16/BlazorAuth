@@ -1,0 +1,25 @@
+﻿@page "/"
+
+@using Microsoft.AspNetCore.Authorization
+
+@attribute [Authorize]
+
+<PageTitle>Home</PageTitle>
+
+<h1>Hello, world!</h1>
+
+Welcome to your new app.
+
+<EditForm Model="_logOutRequest" action="/logout-handler" method="post">
+    <AntiforgeryToken/>
+    <button type="submit">Log Out</button>
+</EditForm>
+
+@code {
+    private readonly LogOutRequest _logOutRequest = new();
+
+    internal class LogOutRequest
+    {
+        public string Placeholder { get; set; } = string.Empty;
+    }
+}
